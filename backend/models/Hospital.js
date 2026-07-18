@@ -11,7 +11,9 @@ const HospitalSchema = new mongoose.Schema(
     registrationId: { type: String, required: true, unique: true },
     address: { type: String, required: true },
     isGovernmentEmpaneled: { type: Boolean, default: false }, // eligible to bill schemes directly
-    walletAddress: { type: String }, // currently unused — blockchain signing uses a single shared backend wallet, not per-hospital wallets  },
+    // walletAddress currently unused — blockchain signing uses a single shared backend wallet, not per-hospital wallets
+    walletAddress: { type: String },
+  },
   { timestamps: true }
 );
 
