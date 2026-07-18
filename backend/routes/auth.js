@@ -26,6 +26,9 @@ router.post('/register', async (req, res) => {
     if (!fullName || !email || !password || !role) {
       return res.status(400).json({ error: 'fullName, email, password, and role are required.' });
     }
+    if (role === 'admin') {
+      return res.status(403).json({ error: 'Admin accounts cannot be self-registered.' });
+    }
 
     const existing = await Account.findOne({ email: email.toLowerCase() });
     if (existing) {
@@ -95,4 +98,37 @@ router.get('/me', requireAuth, async (req, res) => {
   }
 });
 
+// @route   POST /api/auth/create-admin
+// @desc    Creates an admin account. Requires a secret setup key 
+//          instead of being open to registration 
+router.post('/create-admin', async (req, res) => {
+  try {
+    const { fullName, email, password, setupKey } = req.body;
+
+    if (setupKey !== process.env.ADMIN_SETUP_KEY) {
+      return res.status(403).json({ error: 'Invalid setup key.' });
+    }
+
+    if (!fullName || !email || !password) {
+      return res.status(400).json({ error: 'fullName, email, and password are required.' });
+    }
+
+    const existing = await Account.findOne({ email: email.toLowerCase() });
+    if (existing) {
+      return res.status(409).json({ error: 'An account with this email already exists.' });
+    }
+
+    const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+    const account = await Account.create({ fullName, email, passwordHash, role: 'admin' });
+
+    const token = signToken(account);
+    res.status(201).json({
+      token,
+      account: { id: account._id, fullName: account.fullName, email: account.email, role: account.role },
+      patientId: null,
+    });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
 module.exports = router;

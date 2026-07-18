@@ -10,7 +10,13 @@ router.get('/', requireAuth, async (req, res) => {
     if (!['doctor', 'admin'].includes(req.account.role)) {
       return res.status(403).json({ error: 'Only doctors/admins can list all patients.' });
     }
-    const patients = await Patient.find().select('fullName homeState incomeCategory').sort({ fullName: 1 });
+
+    const fields =
+      req.account.role === 'admin'
+        ? 'fullName dateOfBirth gender contactNumber homeState incomeCategory createdAt'
+        : 'fullName homeState incomeCategory';
+
+    const patients = await Patient.find().select(fields).sort({ fullName: 1 });
     res.json(patients);
   } catch (err) {
     res.status(500).json({ error: err.message });

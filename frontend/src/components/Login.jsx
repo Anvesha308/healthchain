@@ -49,10 +49,14 @@ export default function Login({ role, onSuccess }) {
 
   return (
     <form className="auth-form" onSubmit={submit}>
-      <div className="auth-toggle">
-        <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Sign In</button>
-        <button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Create Account</button>
-      </div>
+      {role !== 'admin' ? (
+        <div className="auth-toggle">
+          <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Sign In</button>
+          <button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Create Account</button>
+        </div>
+      ) : (
+        <p className="auth-admin-note">Administrator accounts are issued directly — sign in below.</p>
+      )}
 
       {mode === 'register' && (
         <input placeholder="Full name" value={form.fullName} onChange={update('fullName')} required />
