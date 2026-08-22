@@ -12,6 +12,7 @@ const AccountSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true },
     role: { type: String, enum: ['patient', 'doctor', 'admin'], required: true },
+    doctorId: { type: String }, // only set for role === 'doctor'
     patientProfile: { type: mongoose.Schema.Types.ObjectId, ref: 'Patient' },
   },
   { timestamps: true }

@@ -62,6 +62,10 @@ export default function Login({ role, onSuccess }) {
         <input placeholder="Full name" value={form.fullName} onChange={update('fullName')} required />
       )}
 
+      {mode === 'register' && role === 'doctor' && (
+        <input placeholder="Doctor ID (provided by admin)" value={form.doctorId || ''} onChange={update('doctorId')} required />
+      )}
+
       <input type="email" placeholder="Email" value={form.email} onChange={update('email')} required />
       <input type="password" placeholder="Password" value={form.password} onChange={update('password')} minLength={6} required />
 

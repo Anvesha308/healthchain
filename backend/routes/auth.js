@@ -18,16 +18,23 @@ function signToken(account) {
   );
 }
 
-router.post('/register', async (req, res) => {
-  console.log('REGISTER ROUTE HIT');
+rrouter.post('/register', async (req, res) => {
   try {
-    const { fullName, email, password, role, dateOfBirth, gender, contactNumber, homeState, incomeCategory } = req.body;
+    const { fullName, email, password, role, dateOfBirth, gender, contactNumber, homeState, incomeCategory, doctorId } = req.body;
 
     if (!fullName || !email || !password || !role) {
       return res.status(400).json({ error: 'fullName, email, password, and role are required.' });
     }
+
     if (role === 'admin') {
       return res.status(403).json({ error: 'Admin accounts cannot be self-registered.' });
+    }
+
+    if (role === 'doctor') {
+      const validIds = (process.env.VALID_DOCTOR_IDS || '').split(',').map((id) => id.trim());
+      if (!doctorId || !validIds.includes(doctorId)) {
+        return res.status(403).json({ error: 'Invalid or missing Doctor ID. Contact your administrator for a valid ID.' });
+      }
     }
 
     const existing = await Account.findOne({ email: email.toLowerCase() });
@@ -36,7 +43,7 @@ router.post('/register', async (req, res) => {
     }
 
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
-    const account = new Account({ fullName, email, passwordHash, role });
+    const account = new Account({ fullName, email, passwordHash, role, doctorId: role === 'doctor' ? doctorId : undefined });
 
     if (role === 'patient') {
       const patient = await Patient.create({

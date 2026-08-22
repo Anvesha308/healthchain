@@ -123,20 +123,9 @@ export default function AdminPortal() {
                   <strong>{r.title}</strong>
                   <span className="review-type">{r.recordType.replace('_', ' ')}</span>
                 </div>
-                <p className="review-meta">
+               <p className="review-meta">
                   Patient: {r.patient && r.patient.fullName ? r.patient.fullName : 'Unknown'} - Hospital: {r.hospital && r.hospital.name ? r.hospital.name : 'Unknown'}
                 </p>
-                <p className="review-meta">
-                  Hash: <code>{r.recordHash.slice(0, 16)}...</code>
-                </p>
-                <a
-                  href={`https://sepolia.etherscan.io/tx/${r.blockchainTxHash}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="review-tx-link"
-                >
-                  View anchoring transaction
-                </a>
 
                 {decrypted[r._id] ? (
                   <div className="review-decrypted">{decrypted[r._id]}</div>
