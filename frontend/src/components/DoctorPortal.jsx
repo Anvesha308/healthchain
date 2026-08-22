@@ -44,7 +44,7 @@ export default function DoctorPortal({ account }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to submit record.');
 
-      setStatus({ type: 'success', message: `Record anchored on-chain: ${data.blockchainTxHash}` });
+           setStatus({ type: 'success', message: 'Record submitted successfully.' });
       setForm((f) => ({ ...f, title: '', content: '' }));
     } catch (err) {
       setStatus({ type: 'error', message: err.message });
@@ -56,8 +56,8 @@ export default function DoctorPortal({ account }) {
   return (
     <div className="portal">
       <h2>Submit a Health Record</h2>
-      <p className="portal-subtitle">
-        This gets encrypted, hashed, and anchored on Ethereum before it's stored — the Administrator will review it from their portal.
+            <p className="portal-subtitle">
+        Fill in the patient's record details below. The Administrator will review it from their portal.
       </p>
 
       <form className="record-form" onSubmit={submit}>
