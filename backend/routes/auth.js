@@ -18,7 +18,7 @@ function signToken(account) {
   );
 }
 
-rrouter.post('/register', async (req, res) => {
+router.post('/register', async (req, res) => {
   try {
     const { fullName, email, password, role, dateOfBirth, gender, contactNumber, homeState, incomeCategory, doctorId } = req.body;
 
@@ -30,9 +30,13 @@ rrouter.post('/register', async (req, res) => {
       return res.status(403).json({ error: 'Admin accounts cannot be self-registered.' });
     }
 
-    if (role === 'doctor') {
-      const validIds = (process.env.VALID_DOCTOR_IDS || '').split(',').map((id) => id.trim());
-      if (!doctorId || !validIds.includes(doctorId)) {
+        if (role === 'doctor') {
+      const validIds = (process.env.VALID_DOCTOR_IDS || '')
+        .split(',')
+        .map((id) => id.trim())
+        .filter((id) => id.length > 0);
+
+      if (!doctorId || doctorId.trim().length === 0 || !validIds.includes(doctorId.trim())) {
         return res.status(403).json({ error: 'Invalid or missing Doctor ID. Contact your administrator for a valid ID.' });
       }
     }
